@@ -31,6 +31,7 @@ PrivateMounts=yes
 # rhc-collector's own scratch/output directory for this collector.
 ReadWritePaths=/var/cache/rhc/collectors
 CacheDirectory=rhc/collectors
+LogsDirectory=rhc-advisor-collector
 
 # Insights Core's SELinux-labeled temp files can't be cleaned up by PrivateTmp
 PrivateTmp=no

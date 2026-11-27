@@ -14,6 +14,22 @@
 3. All commits must have a
    [verified signature](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification).
 
+## Testing
+
+Unit tests live in `tests/` (`pytest`, one `test_*.py` per area under test)
+Set up a local virtualenv once:
+
+```shell
+python3 -m venv .venv
+.venv/bin/pip install -r tests/requirements.txt
+```
+
+Then run the tests with:
+
+```shell
+pytest --cov rhc_advisor_collector --cov-report=term-missing
+```
+
 ## Target Branches
 
 Currently, all development targets the `main` branch.

@@ -22,6 +22,15 @@ domain_entry_file(insights_core_t, rhc_collector_advisor_exec_t)
 # gen_require of the base type tmp_t, which checkmodule rejects inside optional.
 files_search_tmp(insights_core_t)
 
+# Dedicated log directory for the collector (LOG_FILE in rhc.py), created
+# under /var/log/rhc-advisor-collector by LogsDirectory=rhc-advisor-collector
+# in the systemd unit.
+type rhc_collector_advisor_log_t;
+logging_log_file(rhc_collector_advisor_log_t)
+
+manage_dirs_pattern(insights_core_t, rhc_collector_advisor_log_t, rhc_collector_advisor_log_t)
+manage_files_pattern(insights_core_t, rhc_collector_advisor_log_t, rhc_collector_advisor_log_t)
+
 optional_policy(`
     gen_require(`
         type rhc_collector_t;

@@ -1,1 +1,4 @@
 /usr/libexec/rhc/collectors/com\.redhat\.advisor	--	gen_context(system_u:object_r:rhc_collector_advisor_exec_t,s0)
+
+# LogsDirectory=rhc-advisor-collector in the systemd unit (LOG_FILE in rhc.py).
+/var/log/rhc-advisor-collector(/.*)?		gen_context(system_u:object_r:rhc_collector_advisor_log_t,s0)

@@ -62,6 +62,7 @@ bzip2 -9 selinux/%{selinux_modulename}.pp
 %install
 install -D -p -m 0755 collector/com.redhat.advisor %{buildroot}%{_libexecdir}/rhc/collectors/com.redhat.advisor
 install -D -p -m 0644 collector/com.redhat.advisor.toml %{buildroot}%{_prefix}/lib/rhc/collectors/com.redhat.advisor.toml
+install -D -p -m 0644 config/rhc-advisor-collector.conf %{buildroot}%{_sysconfdir}/rhc-advisor-collector/rhc-advisor-collector.conf
 install -D -p -m 0644 systemd/rhc-collector-com.redhat.advisor.service %{buildroot}%{_unitdir}/rhc-collector-com.redhat.advisor.service
 install -D -p -m 0644 systemd/rhc-collector-com.redhat.advisor.timer %{buildroot}%{_unitdir}/rhc-collector-com.redhat.advisor.timer
 install -D -p -m 0644 rhc_advisor_collector/__init__.py %{buildroot}%{python3_sitelib}/rhc_advisor_collector/__init__.py
@@ -102,6 +103,7 @@ fi
 %{_libexecdir}/rhc/collectors/com.redhat.advisor
 %{python3_sitelib}/rhc_advisor_collector/
 %{_prefix}/lib/rhc/collectors/com.redhat.advisor.toml
+%config(noreplace) %{_sysconfdir}/rhc-advisor-collector/rhc-advisor-collector.conf
 %{_unitdir}/rhc-collector-com.redhat.advisor.service
 %{_unitdir}/rhc-collector-com.redhat.advisor.timer
 
