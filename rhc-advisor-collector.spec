@@ -60,12 +60,12 @@ make -C selinux -f %{_datadir}/selinux/devel/Makefile %{selinux_modulename}.pp
 bzip2 -9 selinux/%{selinux_modulename}.pp
 
 %install
-install -D -p -m 0755 collectors/com.redhat.advisor %{buildroot}%{_libexecdir}/rhc/collectors/com.redhat.advisor
-install -D -p -m 0644 rhc_advisor_collector/__init__.py %{buildroot}%{python3_sitelib}/rhc_advisor_collector/__init__.py
-install -D -p -m 0644 rhc_advisor_collector/rhc.py %{buildroot}%{python3_sitelib}/rhc_advisor_collector/rhc.py
-install -D -p -m 0644 config/com.redhat.advisor.toml %{buildroot}%{_prefix}/lib/rhc/collectors/com.redhat.advisor.toml
+install -D -p -m 0755 collector/com.redhat.advisor %{buildroot}%{_libexecdir}/rhc/collectors/com.redhat.advisor
+install -D -p -m 0644 collector/com.redhat.advisor.toml %{buildroot}%{_prefix}/lib/rhc/collectors/com.redhat.advisor.toml
 install -D -p -m 0644 systemd/rhc-collector-com.redhat.advisor.service %{buildroot}%{_unitdir}/rhc-collector-com.redhat.advisor.service
 install -D -p -m 0644 systemd/rhc-collector-com.redhat.advisor.timer %{buildroot}%{_unitdir}/rhc-collector-com.redhat.advisor.timer
+install -D -p -m 0644 rhc_advisor_collector/__init__.py %{buildroot}%{python3_sitelib}/rhc_advisor_collector/__init__.py
+install -D -p -m 0644 rhc_advisor_collector/rhc.py %{buildroot}%{python3_sitelib}/rhc_advisor_collector/rhc.py
 install -D -p -m 0644 selinux/%{selinux_modulename}.pp.bz2 %{buildroot}%{_datadir}/selinux/packages/%{selinuxtype}/%{selinux_modulename}.pp.bz2
 install -D -p -m 0644 selinux/%{selinux_modulename}.if %{buildroot}%{_datadir}/selinux/devel/include/distributed/%{selinux_modulename}.if
 
