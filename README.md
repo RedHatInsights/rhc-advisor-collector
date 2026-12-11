@@ -11,8 +11,10 @@ The Red Hat Advisor Collector (`com.redhat.advisor`) for [rhc](https://github.co
     * `collector/com.redhat.advisor.toml` — Collector definition (used by `rhc`).
     * `systemd/rhc-collector-com.redhat.advisor.service` — Systemd service unit for the collector.
     * `systemd/rhc-collector-com.redhat.advisor.timer` — Systemd timer unit for the collector.
+* `config/rhc-advisor-collector.conf` — Default configuration file, installed to
+  `/etc/rhc-advisor-collector/rhc-advisor-collector.conf`.
 * `rhc_advisor_collector` — Python package that implements the collector CLI and
-  collection mechanism. 
+  collection mechanism.
 * `selinux/` — SELinux policies for the collector.
 
 The collection mechanism is based on
