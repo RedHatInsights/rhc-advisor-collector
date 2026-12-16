@@ -5,16 +5,15 @@ The Red Hat Advisor Collector (`com.redhat.advisor`) for [rhc](https://github.co
 ## Architecture
 
 * [Collector plugin](https://github.com/RedHatInsights/rhc/blob/main/doc/COLLECTORS.md) for `rhc`
-    * `collector/com.redhat.advisor` — Collector executable. A thin Python wrapper script for
-      `rhc_advisor_collector` that implements the required
-      [plugin interface](https://github.com/RedHatInsights/rhc/blob/main/doc/COLLECTORS.md#collector-executable).
+    * `collector/com.redhat.advisor` — Collector executable. A Python script implementing the
+      required
+      [plugin interface](https://github.com/RedHatInsights/rhc/blob/main/doc/COLLECTORS.md#collector-executable)
+      and the collection mechanism.
     * `collector/com.redhat.advisor.toml` — Collector definition (used by `rhc`).
     * `systemd/rhc-collector-com.redhat.advisor.service` — Systemd service unit for the collector.
     * `systemd/rhc-collector-com.redhat.advisor.timer` — Systemd timer unit for the collector.
 * `config/rhc-advisor-collector.conf` — Default configuration file, installed to
   `/etc/rhc-advisor-collector/rhc-advisor-collector.conf`.
-* `rhc_advisor_collector` — Python package that implements the collector CLI and
-  collection mechanism.
 * `selinux/` — SELinux policies for the collector.
 
 The collection mechanism is based on
@@ -35,7 +34,7 @@ dnf -y install rpmdevtools
 make srpm
 
 # binary RPMs, compiled on this host
-dnf -y install rpmdevtools systemd-rpm-macros selinux-policy-devel python3-devel insights-core-selinux
+dnf -y install rpmdevtools systemd-rpm-macros selinux-policy-devel insights-core-selinux
 make rpm
 
 # remove dist/, srpm/ and rpm/
@@ -47,7 +46,7 @@ make clean
 The package uses semantic versioning for official releases.
 
 Package versions are stored as tags. The tag is the version (`x.y.z`, no `v` prefix).
-The same version is used for the two RPMs and the Python package `rhc_advisor_collector`.
+The same version is used for the two RPMs.
 
 Building a tagged commit builds the tag version. A synthetic snapshot version
 (`0.0.0.dev.g<short_commit_hash>`) is created for commits without a tag.

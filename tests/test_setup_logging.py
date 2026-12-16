@@ -3,7 +3,7 @@ from unittest import mock
 
 import pytest
 
-from rhc_advisor_collector import rhc
+import rhc
 
 
 @pytest.fixture
