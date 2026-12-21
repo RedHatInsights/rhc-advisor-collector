@@ -14,7 +14,6 @@ URL:            https://github.com/RedHatInsights/rhc-advisor-collector
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 
 BuildArch:      noarch
-BuildRequires:  python3-devel
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  selinux-policy-devel
 BuildRequires:  insights-core-selinux
@@ -26,10 +25,9 @@ Requires:       ((%{name}-selinux = %{version}-%{release}) if selinux-policy-%{s
 
 %description
 Advisor collector executed by rhc-collector. The collection engine stays in
-insights-core; this package provides the rhc_advisor_collector.rhc adapter
-that bridges rhc-collector's executable contract to it. It also installs the
-com.redhat.advisor entrypoint, its configuration, and the systemd units. The
-timer is not enabled.
+insights-core; this package provides the com.redhat.advisor executable that
+bridges rhc-collector's executable contract to it, along with its
+configuration and the systemd units. The timer is not enabled.
 
 %package selinux
 Summary:        SELinux policy for rhc-advisor-collector
@@ -65,8 +63,6 @@ install -D -p -m 0644 collector/com.redhat.advisor.toml %{buildroot}%{_prefix}/l
 install -D -p -m 0644 config/rhc-advisor-collector.conf %{buildroot}%{_sysconfdir}/rhc-advisor-collector/rhc-advisor-collector.conf
 install -D -p -m 0644 systemd/rhc-collector-com.redhat.advisor.service %{buildroot}%{_unitdir}/rhc-collector-com.redhat.advisor.service
 install -D -p -m 0644 systemd/rhc-collector-com.redhat.advisor.timer %{buildroot}%{_unitdir}/rhc-collector-com.redhat.advisor.timer
-install -D -p -m 0644 rhc_advisor_collector/__init__.py %{buildroot}%{python3_sitelib}/rhc_advisor_collector/__init__.py
-install -D -p -m 0644 rhc_advisor_collector/rhc.py %{buildroot}%{python3_sitelib}/rhc_advisor_collector/rhc.py
 install -D -p -m 0644 selinux/%{selinux_modulename}.pp.bz2 %{buildroot}%{_datadir}/selinux/packages/%{selinuxtype}/%{selinux_modulename}.pp.bz2
 install -D -p -m 0644 selinux/%{selinux_modulename}.if %{buildroot}%{_datadir}/selinux/devel/include/distributed/%{selinux_modulename}.if
 
@@ -101,7 +97,6 @@ fi
 %files
 %license LICENSE
 %{_libexecdir}/rhc/collectors/com.redhat.advisor
-%{python3_sitelib}/rhc_advisor_collector/
 %{_prefix}/lib/rhc/collectors/com.redhat.advisor.toml
 %config(noreplace) %{_sysconfdir}/rhc-advisor-collector/rhc-advisor-collector.conf
 %{_unitdir}/rhc-collector-com.redhat.advisor.service

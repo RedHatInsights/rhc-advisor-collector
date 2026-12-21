@@ -1,6 +1,6 @@
 import logging
 
-from rhc_advisor_collector import rhc
+import rhc
 
 
 def test_missing_file_uses_defaults(conf_path):

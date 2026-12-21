@@ -27,7 +27,7 @@ python3 -m venv .venv
 Then run the tests with:
 
 ```shell
-pytest --cov rhc_advisor_collector --cov-report=term-missing
+pytest --cov collector --cov-report=term-missing
 ```
 
 ## Target Branches
